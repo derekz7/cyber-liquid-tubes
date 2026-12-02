@@ -9,6 +9,7 @@ UI text is Vietnamese; code comments and commit messages are English.
 - `npm test`: Vitest, covering `src/core` only
 - `npx tsc --noEmit`: typecheck (TypeScript 7; `erasableSyntaxOnly`, so no enums or parameter properties)
 - `npm run build && npm start`: production. Fastify serves `dist/` and the API on `PORT` (default 3000).
+- Deploy: `Dockerfile` (runtime image needs only `dist/`, `server/`, `src/core/`) and `render.yaml` (Render Blueprint, single instance; free plan has no disk, so SQLite resets on restart).
 - Node 26 runs the server's `.ts` files directly (type stripping). Imports must use `.ts` extensions.
 
 ## Map (read only what the task needs)

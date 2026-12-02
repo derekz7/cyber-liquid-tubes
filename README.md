@@ -30,3 +30,9 @@ docker run -p 3000:3000 -v clt-data:/data cyber-liquid-tubes
 ```
 
 Trạng thái phòng nằm trong RAM của một tiến trình server, nên chỉ chạy **1 instance**.
+
+### Render
+
+Repo có sẵn `render.yaml` (Blueprint). Trên Render: **New → Blueprint**, chọn repo này, bấm **Apply**. Render build Dockerfile, tự đặt `PORT` và kiểm tra sức khỏe qua `/api/health`; mỗi lần push lên `main` sẽ tự deploy lại.
+
+Gói free ngủ sau khoảng 15 phút không có ai truy cập (lần mở đầu tiên mất khoảng 30–60 giây để khởi động lại) và không có ổ đĩa bền vững, nên bảng xếp hạng bị xóa mỗi lần deploy hoặc restart. Muốn giữ dữ liệu thì đổi sang `plan: starter` và bỏ comment khối `disk` trong `render.yaml`.

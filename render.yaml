@@ -1,0 +1,25 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Deploy: Render Dashboard → New → Blueprint → pick this repository.
+services:
+  - type: web
+    name: cyber-liquid-tubes
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Free plan: sleeps after ~15 min idle and has no persistent disk, so the SQLite
+    # leaderboard is wiped on every deploy/restart. For persistent data switch to
+    # `plan: starter` and uncomment the `disk` block below.
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: LOG_LEVEL
+        value: info
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1
