@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0a24" />
+  <title>Cyber Liquid Tubes</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 32" aria-hidden="true">
+          <path d="M6 2h12v20a6 6 0 0 1-12 0z" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M7.5 14h9v8a4.5 4.5 0 0 1-9 0z" fill="#ff4fd8" />
+          <path d="M7.5 9h9v5h-9z" fill="#ffc23d" />
+        </svg>
+        <h1>Cyber Liquid Tubes</h1>
+      </div>
+
+      <nav class="diffs" id="diffs" aria-label="Độ khó">
+        <button class="diff" data-diff="easy">Dễ</button>
+        <button class="diff" data-diff="medium">Trung bình</button>
+        <button class="diff" data-diff="hard">Khó</button>
+      </nav>
+
+      <div class="top-right">
+        <button class="btn room-btn" id="btnRoom" title="Chơi cùng bạn bè"><span class="ico">⚇</span><span class="txt">Chơi cùng bạn</span></button>
+        <button class="player" id="btnPlayer" title="Đổi tên">
+          <span class="dot"></span><span id="playerName">---</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <aside class="session" aria-label="Vòng chơi">
+        <section class="roombox" id="roomBox" hidden>
+          <div class="room-head">
+            <div>
+              <span class="fact-label">Mã phòng</span>
+              <button class="room-code" id="roomCode" title="Bấm để sao chép">------</button>
+            </div>
+            <button class="link" id="btnLeaveRoom">Rời phòng</button>
+          </div>
+          <p class="room-status" id="roomStatus"></p>
+          <ol class="room-players" id="roomPlayers"></ol>
+          <button class="btn wide" id="btnRoundOpen" hidden>Xem kết quả ván</button>
+          <div class="room-actions" id="hostActions" hidden>
+            <button class="btn" id="btnPause">Tạm dừng</button>
+            <button class="btn danger" id="btnEnd">Kết thúc ván</button>
+          </div>
+        </section>
+
+        <div class="levelnav">
+          <button class="arrow" id="btnPrev" aria-label="Level trước">‹</button>
+          <div class="lv">
+            <span class="lv-label" id="diffName">Dễ</span>
+            <span class="lv-num">Level <b id="level">1</b></span>
+          </div>
+          <button class="arrow" id="btnNext" aria-label="Level sau">›</button>
+        </div>
+
+        <div class="clock">
+          <span class="fact-label">Thời gian</span>
+          <span class="clock-num" id="timer">00:00.0</span>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Nước đi</dt><dd id="moves">0</dd></div>
+          <div><dt>Ống xong</dt><dd id="progress">0/0</dd></div>
+          <div class="pb"><dt>Kỷ lục của bạn</dt><dd id="pb">—</dd></div>
+        </dl>
+
+        <div class="chips-wrap">
+          <span class="fact-label">Màu đã gom</span>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <p class="howto">Chạm một ống để nhấc lên, chạm ống khác để rót. Chỉ rót được lên lớp cùng màu hoặc vào ống trống. Gom mỗi màu vào một ống để qua level.</p>
+      </aside>
+
+      <main class="bay">
+        <div class="board" id="board"></div>
+        <div class="countdown" id="countdown" hidden aria-live="assertive"></div>
+        <div class="gate" id="gate" hidden>
+          <div class="gate-card">
+            <h2 class="gate-title" id="gateTitle"></h2>
+            <p class="gate-sub" id="gateSub"></p>
+            <button class="btn primary gate-btn" id="btnGate">Bắt đầu chơi</button>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btnUndo" title="Hoàn tác (Z)"><span class="ico">↶</span><span class="txt">Hoàn tác</span></button>
+          <button class="btn" id="btnRestart" title="Chơi lại (R)"><span class="ico">⟲</span><span class="txt">Chơi lại</span></button>
+          <button class="btn accent" id="btnHint" title="Gợi ý (H)"><span class="ico">✦</span><span class="txt">Gợi ý</span></button>
+          <button class="btn only-narrow" id="btnLeader" title="Bảng xếp hạng"><span class="ico">♛</span><span class="txt">Xếp hạng</span></button>
+          <button class="btn icon" id="btnSound" title="Âm thanh (M)" aria-label="Bật/tắt âm thanh">♪</button>
+        </div>
+      </main>
+
+      <aside class="leader" id="leader" aria-label="Bảng xếp hạng">
+        <div class="leader-head">
+          <h2>Xếp hạng</h2>
+          <span class="leader-sub" id="leaderSub"></span>
+          <button class="close" id="btnLeaderClose" aria-label="Đóng">✕</button>
+        </div>
+        <ol class="leader-list" id="leaderList"></ol>
+        <p class="leader-foot" id="leaderFoot"></p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="overlay" id="nameModal" hidden>
+    <form class="panel" id="nameForm" autocomplete="off">
+      <h2 class="panel-title">Bạn tên gì?</h2>
+      <p class="panel-sub">Tên này hiện trên bảng xếp hạng. Có thể đổi sau.</p>
+      <input class="input" id="nameInput" maxlength="16" placeholder="VD: NeonRider" required aria-label="Tên người chơi" />
+      <p class="err" id="nameErr"></p>
+      <button class="btn primary wide" type="submit">Vào chơi</button>
+    </form>
+  </div>
+
+  <div class="overlay" id="roomModal" hidden>
+    <div class="panel">
+      <h2 class="panel-title">Chơi cùng bạn</h2>
+      <p class="panel-sub">Tạo phòng rồi gửi mã 6 số cho bạn bè. Ai về đích đầu tiên được ghi tên lên bảng Đấu phòng.</p>
+      <button class="btn primary wide" id="btnCreateRoom">Tạo phòng mới</button>
+      <div class="or"><span>hoặc vào phòng có sẵn</span></div>
+      <form class="join" id="joinForm" autocomplete="off">
+        <input class="input code-input" id="codeInput" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Mã 6 số" aria-label="Mã phòng" required />
+        <button class="btn" type="submit">Vào phòng</button>
+      </form>
+      <p class="err" id="roomErr"></p>
+      <button class="link" id="btnRoomCancel" type="button">Để sau</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="roundModal" hidden>
+    <div class="panel round">
+      <span class="round-pill" id="roundPill">Đang cập nhật</span>
+      <h2 class="panel-title">Kết quả ván đấu</h2>
+      <p class="panel-sub" id="roundSub"></p>
+      <div class="podium" id="podium"></div>
+      <ol class="round-list" id="roundList"></ol>
+      <div class="panel-actions">
+        <button class="btn" id="btnRoundClose">Đóng</button>
+        <button class="btn primary" id="btnRoundNext" hidden>Ván mới</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="winModal" hidden>
+    <div class="panel">
+      <h2 class="panel-title">Level hoàn thành</h2>
+      <div class="win-stats">
+        <div><span class="k">Thời gian</span><span class="v" id="winTime">--</span></div>
+        <div><span class="k">Nước đi</span><span class="v" id="winMoves">--</span></div>
+        <div><span class="k">Hạng</span><span class="v" id="winRank">--</span></div>
+      </div>
+      <p class="panel-sub" id="winNote"></p>
+      <div class="panel-actions">
+        <button class="btn" id="btnReplay">Chơi lại</button>
+        <button class="btn primary" id="btnNextLevel">Level tiếp</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
